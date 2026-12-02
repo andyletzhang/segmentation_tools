@@ -1058,7 +1058,13 @@ class MainWidget(QMainWindow):
         else:
             current_frame = 0
 
-        edge_cells = self.remove_edge_masks(frames)
+        margin = self.left_toolbar.edge_masks_margin.text()
+        if margin == '':
+            margin = None
+        else:
+            margin = int(margin)
+
+        edge_cells = self.remove_edge_masks(frames, margin=margin)
 
         if self.selected_cell_n in edge_cells[current_frame]:
             # deselect the removed cell if it was selected
@@ -1069,7 +1075,7 @@ class MainWidget(QMainWindow):
         self.masks_visible = True
 
     @recordable
-    def remove_edge_masks(self, frames: str|list, margin=1):
+    def remove_edge_masks(self, frames: str|list, margin=None):
         """
         Remove masks bordering the edge of the image in the specified frames.
 

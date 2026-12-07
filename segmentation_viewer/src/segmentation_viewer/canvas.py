@@ -454,17 +454,18 @@ class PyQtGraphCanvas(QWidget):
     def mouse_moved(self, event):
         pos = event[0]
         x, y = self.get_plot_coords(pos, pixels=False)
-        self.update_cursor(x, y)
+        if self.main_window.show_crosshair:
+            self.update_crosshair(x, y)
 
+        self.main_window._update_coordinate_label(int(x), int(y))
         self.main_window._mouse_moved(pos)
 
-    def update_cursor(self, x, y):
-        """Update the segmentation plot cursor based on the image plot cursor."""
+    def update_crosshair(self, x, y):
+        """Update the segmentation plot crosshair based on the image plot cursor."""
         self.seg_vline.setPos(x)
         self.seg_hline.setPos(y)
         self.img_vline.setPos(x)
         self.img_hline.setPos(y)
-        self.main_window._update_coordinate_label(int(x), int(y))
 
     def save_img_plot(self, filename):
         img = self.draw_plot(plot='img')

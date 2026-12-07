@@ -241,6 +241,7 @@ class MainWidget(QMainWindow):
         self.left_toolbar.saved_visual_settings = [self.default_visual_settings for _ in range(4)]
         self.FUCCI_mode = False
         self.undo_window = None
+        self.show_crosshair = True
 
         self._load_config()
         self._apply_overlay_settings()
@@ -354,6 +355,7 @@ class MainWidget(QMainWindow):
             'Reset View': (self._reset_view, None),
             'Show Grayscale': (self._toggle_grayscale, None),
             'Overlay Settings...': (self._open_overlay_settings, None),
+            'Toggle Crosshair Visibility': (self._toggle_crosshair, None),
             'Change Image LUTs...': (self._change_LUTs, None),
             'Change Overlay Colormap...': (self._change_overlay_colormap, None),
         }
@@ -493,6 +495,13 @@ class MainWidget(QMainWindow):
 
             self.imshow()
             self.select_cell(cell=self.selected_cell_n)
+
+    def _toggle_crosshair(self):
+        self.show_crosshair = not self.show_crosshair
+        self.canvas.seg_vline.setVisible(self.show_crosshair)
+        self.canvas.seg_hline.setVisible(self.show_crosshair)
+        self.canvas.img_vline.setVisible(self.show_crosshair)
+        self.canvas.img_hline.setVisible(self.show_crosshair)
 
     def _get_right_toolbar(self):
         self.stat_tabs = QTabWidget()
@@ -1091,6 +1100,9 @@ class MainWidget(QMainWindow):
         edge_cells : list of list of ints
             The cell IDs which were removed from each frame.
         """
+        if margin is None:
+            margin = 1
+            
         frames = self._parse_frames(frames)
         edge_cells = self.stack.remove_edge_cells(self._progress_bar(frames, desc='Removing edge masks'), margin=margin)
         for deleted_cells, frame in zip(edge_cells, frames):

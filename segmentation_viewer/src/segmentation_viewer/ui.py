@@ -339,7 +339,7 @@ class LeftToolbar(QScrollArea):
 
         segmentation_utils_layout.addWidget(self.utils_frame_stack)
         segmentation_utils_layout.addLayout(mend_remove_layout)
-        segmentation_utils_layout.addLayout(gap_size_layout)
+        segmentation_utils_layout.addLayout(gap_size_edge_margin_layout)
         segmentation_utils_layout.addLayout(generate_remove_layout)
 
         segmentation_layout.addWidget(segment_frame_widget)
